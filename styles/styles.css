@@ -1,0 +1,567 @@
+﻿html, body {
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body{
+    background-image: url('../images/bg.png');
+    background-size: cover; /* מכסה את כל שטח המסך */
+    background-position: center; /* ממקם את התמונה במרכז */
+    background-repeat: no-repeat; /* מונע חזרה */
+    min-height: 744px; /* מבטיח שהרקע יכסה לפחות את גובה המסך כולו */
+}
+
+[id] {
+    scroll-margin-top: 80px;
+}
+
+.btn-style,
+.card-button,
+.form-submit-btn,
+#search-btn,
+button {
+    cursor: pointer;
+}
+
+.btn-style:hover,
+.card-button:hover,
+.form-submit-btn:hover,
+#search-btn:hover {
+    background-color: #eec86d; 
+    transition: background-color 0.3s ease; 
+}
+
+/*desktop header*/
+
+/* המיכל של הכותרת */
+.h1-container {
+    display: inline-block;
+    position: relative; /* הופך לעוגן עבור התמונה */
+    vertical-align: top;
+}
+
+/* הקישוט מתחת לH1 */
+.hero-deco {
+    position: absolute;  /* מאפשר למקם לפי פיקסלים מדויקים מהטקסט */
+    bottom: -12px;       /* מרחק מהחלק התחתון של הכותרת */
+    left: 8px;           /* מיקום מתחת למילה "חופש" - שחקי עם זה לפי העין */
+    width: 260px;        /* גודל דסקטופ */
+    height: auto;
+}
+
+@media only screen and (min-width: 600px) {
+    /*תפריט דסקטופ*/
+    .flex-container-nav {
+        display: flex;
+        padding: 20px 20px 20px 0;
+    }
+
+    /*טקסט קישורים דסקטופ*/
+    a {
+        color: black;
+        padding: 10px;
+        text-decoration: none;
+        font-weight: normal;
+        font-size: 20px;
+        font-family: "Heebo", Verdana, Geneva, Tahoma, Verdana, sans-serif;
+    }
+
+    #home-desktop-hidden {
+        display: none;
+    }
+
+    /*הסתרת כפתור המבורגר*/
+    .btn-mobile {
+        display: none;
+        cursor: pointer;
+    }
+
+    nav ul{
+        align-items: center;
+        gap: 20px;
+    }
+
+    /*תמונת לוגו דסקטופ*/
+    nav img{
+        width: 78px;
+        height: 84px;
+    }
+    
+    /* מסתירים את לוגו המובייל בדסקטופ */
+    .logo-mobile {
+        display: none;
+    }
+
+    .flex-container-nav li img{
+        display: none;
+    }
+}
+/*desktop header*/
+
+/*content*/
+h1 {
+    font-size: 64px;
+    margin-bottom: 20px;
+}
+
+h2{
+    font-size: 36px;
+}
+
+/*כותרת ראשית, טקסט וכפתור CTA*/
+#text-hero-section{
+    margin: 25px;
+}
+
+#hero-page {
+    display: flex;
+    flex-direction: row;
+    margin: 0 auto; /* מרכז את כל קונטיינר ה-Flex לרוחב */
+}
+
+#hero-page #text-hero-section {
+    flex-grow: 1; /* תופס את כל הרווח הפנוי שנותר */
+}
+
+#hero-page p {
+    font-size: 32px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* כפתור חיפוש */
+.btn-style{
+    color: #253353;
+    background-color: #FCD982;
+    border: none;
+    padding: 17px 19px;
+    font-size: 24px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-family: "Heebo", Verdana, Geneva, Tahoma, Verdana, sans-serif;
+}
+
+#search-controls {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.move-elements-left{
+   margin-bottom: 50px;
+   margin-right: 25px;
+}
+
+/* שורת חיפוש */
+#search-input{
+    border: 2px solid #FCD982; 
+    width: 353px;
+    height: 53px;
+    padding: 10px 15px;
+    border-radius: 9px;
+    margin-right: 0;
+}
+
+/* קונטיינר של כל הכרטיסיות */
+.cards-container {
+    display: grid;
+    max-width: 1280px;
+    padding: 0 25px;
+    grid-template-columns: repeat(4, 295px);
+    justify-content: center;
+    gap: 36px;
+    margin: 0 auto 50px auto;
+}
+
+/* כרטיסייה */
+.card {
+    width: 295px;
+    border-radius: 20px; /* קצוות מעוגלים לכרטיסייה */
+    background-color: white; /* רקע לבן כדי להבליט את הצל */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.2);
+    justify-content: space-between; /*הכפתור תמיד יהיה בתחתית הקומפוננטה*/
+}
+
+/* תמונת כרטיסייה */
+.card-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+/* תוכן הכרטיסייה */
+.card-content {
+    padding: 15px 15px 0 15px;
+    display: flex;
+    flex-direction: column; /* מסדר כותרת, טקסט וכפתור בטור */
+}
+
+.card-content h3{
+    margin-bottom: 5px;
+}
+
+/* טקסט הפסקה */
+.card-content p {
+    font-size: 16px; /* גודל טקסט 16px */
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+/* הכפתור בתוך הכרטיסייה */
+.card-button {
+    width: 134px;
+    height: 43px;
+    background-color: #FCD982; 
+    color: #253353; 
+    border: none;
+    border-radius: 20px; 
+    display: flex;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: "Heebo", Verdana, Geneva, Tahoma, Verdana, sans-serif;
+    font-size: 16px;
+    margin: 0 10px 15px 0; /*ריווח בין הכפתור לקונטיינר*/
+}
+
+/*content*/
+
+/*form*/
+/* קונטיינר חיצוני לטופס */
+#adoption-form-container {
+    max-width: 800px; /* רוחב הפריים הלבן */
+    margin: 50px auto; /* מרכוז */
+    padding: 40px;
+    background-color: white;
+    border-radius: 30px; /* קצוות מעוגלים לפי הבקשה */
+    box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.2); /* צל זהה לכרטיסיות */
+}
+
+.move-elements-left p {
+    font-size: 24px;
+    margin-bottom: 25px;
+    margin-top: 5px;
+}
+
+.adoption-form h2{
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+/* סידור שם ומייל בשורה אחת */
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    flex: 1; /* כל שדה תופס חצי מהשורה */
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input {
+    height: 40px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 0 10px;
+}
+
+/* עיצוב שאלות הרדיו */
+fieldset {
+    border: none;
+    margin-bottom: 30px;
+    padding: 0;
+}
+
+legend {
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+/* עיצוב הכפתור בטופס */
+.form-submit-btn {
+    display: block;
+    margin: 0 0 0 auto; /* הצמדה לשמאל כפי שמופיע בתמונה */
+    width: auto;
+    min-width: 200px;
+    height: 50px;
+    background-color: #FCD982;
+    color: #253353;
+    border: none;
+    border-radius: 14px;
+    font-size: 20px; /* גודל ערך בבקשה */
+    font-weight: bold;
+    cursor: pointer;
+    font-family: "Heebo", sans-serif;
+    transition: background-color 0.3s;
+}
+
+/* התאמה למובייל */
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+    }
+    #adoption-form-container {
+        margin: 20px;
+        padding: 20px;
+    }
+    .form-submit-btn {
+        width: 100%;
+    }
+}
+/*form*/
+
+/*mobile*/
+@media only screen and (max-width: 600px) {
+
+    nav {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 70px; /* ודאי שהגובה מוגדר כדי שהמרכוז האנכי יעבוד */
+        background-color: white;
+        z-index: 1000;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        box-sizing: border-box;
+        display: flex;
+        padding: 0 20px;
+    }
+
+    /* דחיפת כל האתר למטה כדי שלא יתחבא מתחת ל-Nav */
+    #container {
+        padding-top: 70px;
+    }
+
+    .logo-desktop{
+        display: none;
+    }
+
+    .logo-mobile {
+        display: block;
+        width: 60px; /* גודל מותאם למובייל */
+        position: absolute;
+        left: 20px; /* הצמדה לשמאל כפי שביקשת */
+        top: 50%;
+        transform: translateY(-50%); /* מרכוז אנכי מושלם ב-nav */
+    }
+
+    #main-nav li a {
+        font-size: 22px !important; /* הגדלתי כדי שתראי את השינוי בבירור */
+        color: #253353 !important;  /* הצבע שביקשת */
+        display: block;             /* עוזר להגדלת שטח הלחיצה במובייל */
+        padding: 15px 0;           /* ריווח בין הקישורים */
+    }
+
+    .flex-container-nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #close-nav-button {
+        display: block;    /* מוודא שהכפתור נראה במובייל */
+        position: absolute; /* מוציא אותו מהזרימה הרגילה של ה-Flex */
+        left: 20px;        /* הצמדה לצד שמאל */
+        top: 20px;         /* הצמדה לחלק העליון */
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    #close-nav-button img {
+        width: 20px;       /* גודל נוח ללחיצה */
+        height: auto;
+    }
+
+    .flex-container-nav li{
+        display: flex;          /* הופך את הליסט לקונטיינר גמיש */
+        align-items: center;    /* מיישר את האייקון והקישור אנכית למרכז */
+        gap: 10px;
+    }
+
+    .flex-container-nav li img {
+        width: 25px;
+    }
+
+    .flex-container-nav.hide-mobile {
+        display: none;
+    }
+
+    .flex-container-nav {
+        background-color: white;
+        border-bottom-left-radius: 44px;
+        padding: 10px 20px 20px 0;
+        width: 50%;
+        height: 30%;
+        position: fixed; /* מקבע את התפריט על המסך */
+        top: 0; /* מתחיל מהחלק העליון */
+        right: 0; /* מיושר לשמאל */
+        z-index: 999; /* מעל כל האלמנטים */
+    }
+
+    .flex-container-nav li a {
+        color: black;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .flex-container-nav li {
+        margin-top: 10px;
+    }
+
+    #nav-button {
+        background-color: transparent;
+        border: none;
+        margin-top: 10px;
+    }
+
+    #close-nav-button {
+        background-color: transparent;
+        border: none;
+    }
+
+    #svg-size {
+        width: 32px;
+        height: 32px;
+    }
+
+    /*כותרת ראשית, טקסט וכפתור CTA*/
+    #text-hero-section{
+        margin: 25px;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 32px;
+        text-align: center;
+    }
+
+    /* מירכוז הקונטיינר של כותרת ראשית במובייל */
+    .h1-container {
+        display: block;
+        text-align: center;
+        margin: 0 auto;
+    }
+
+    /* התאמת הקישוט למובייל */
+    #text-hero-section img.hero-deco {
+        width: 100px;    
+        height: auto;
+        bottom: -8px;      
+        left: 21%;
+        transform: translateX(-50%);
+    }
+
+    #text-hero-section p{
+        font-size: 16px;
+        text-align: center;
+    }
+    
+    #main-pic{
+        display: none;
+    }
+
+    /* כפתור ראשי */
+    .btn-style{
+        display: none;
+    }
+    
+    h2{
+        font-size: 24px;
+    }
+
+    /* שורת חיפוש */
+    #search-input{
+        border: 2px solid #FCD982;
+        width: 250px;
+        height: 35px;
+        padding: 10px 15px;
+        border-radius: 9px;
+        margin-right: 0;
+    }
+
+    .cards-container {
+        grid-template-columns: 1fr;
+        padding: 0 15px; /* הגדלתי מעט את הריווח מהצדדים */
+        gap: 25px;       /* מוסיף רווח בין כרטיסייה לזו שמתחתיה */
+    }
+
+    .card {
+        width: 100%;
+        max-width: 340px; /* מונע מהכרטיסייה להפוך למלבן ענק ומכוער */
+        margin: 0 auto;   /* ממרכז את הכרטיסייה בתוך ה-Grid */
+    }
+
+    .card-image img {
+        height: auto;           /* מבטל את ה-200px מהדסקטופ */
+        aspect-ratio: 4 / 3;    /* יחס גובה-רוחב קלאסי שמתאים לחיות */
+        object-fit: cover;      /* שומר שהתמונה תמלא את השטח בלי להימתח */
+    }
+
+    .move-elements-left p {
+        font-size: 16px;
+        margin-bottom: 25px;
+        margin-top: 5px;
+    }
+    
+    #adoption-form h2{
+        font-size: 16px;
+    }
+
+    #adoption-form{
+        font-size: 14px;
+    }
+
+    legend{
+        font-size: 14px;
+    }
+
+    /* עיצוב הכפתור בטופס */
+    .form-submit-btn {
+        min-width: 150px;
+        height: 50px;
+        font-size: 16px; /* גודל ערך בבקשה */
+    }
+}
+
+/*mobile*/
+
+/*tablet*/
+
+/* טאבלטים: 3 כרטיסיות בשורה */
+@media (max-width: 1280px) {
+    .cards-container {
+        /* מאפשר לכרטיסיות להידחס קצת יותר כדי ש-4 יכנסו לפני שזה יורד ל-3 */
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        justify-content: center;
+    }
+}
+
+/*tablet*/

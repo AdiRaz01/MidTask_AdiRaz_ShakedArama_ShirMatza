@@ -1,0 +1,138 @@
+﻿<!doctype html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="utf-8" />
+    <title>חוות החופש</title>
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta name="author" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link href="styles/reset.css" rel="stylesheet" />
+    <link href="styles/styles.css" rel="stylesheet" />
+
+    <!-- JS -->
+    <script src="jScripts/SCORM_API_wrapper.js"></script>
+    <script src="jScripts/javascript.js"></script>
+</head>
+
+<body>
+    <div id="container">
+
+        <nav>
+            <button id="nav-button" class="btn-mobile" onclick="toggleNav()">
+                <img id="svg-size" src="images/nav-icon.svg" alt="ניווט">
+            </button>
+
+            <img src="images/logo.png" class="logo-mobile" alt="לוגו">
+
+            <ul id="main-nav" class="flex-container-nav hide-mobile">
+                <button id="close-nav-button" class="btn-mobile" onclick="toggleNav()">
+                    <img src="images/nav-close.png" alt="סגירה">
+                </button>
+
+                <img src="images/logo.png" class="logo-desktop" alt="לוגו">
+
+                <li>
+                    <img src="images/home_icon.png">
+                    <a href="#hero-page" id="home-desktop-hidden">דף הבית</a>
+                </li>
+                <li>
+                    <img src="images/cards_icon.png">
+                    <a href="#farm-residents">דיירי החווה</a>
+                </li>
+                <li>
+                    <img src="images/form_icon.png">
+                    <a href="#adopt-section">אמצו חבר</a>
+                </li>
+            </ul>
+        </nav>
+        
+        <main>
+            <div id="hero-page">
+                <div id="text-hero-section">
+                    <div class="h1-container">
+                        <h1>מחזירים לחיות את החופש</h1>
+                        <img src="images/text_decoration.png" class="hero-deco" alt=""/>
+                    </div>
+                <p>בחוות החופש כל חיה היא סיפור. <br>
+                   אנחנו מצילים, מטפלים, ומשיבים להן חיים מלאים באהבה.</p>
+                    <input class="btn-style" type="button" value="הכירו את הדיירים שלנו">
+                </div>
+                <img src="images/main_pic.png" id="main-pic">
+            </div>
+
+            <div class="move-elements-left" id="farm-residents">
+                <h2>דיירי החווה</h2><br>
+
+                <div id="search-controls">
+                    <input type="search" placeholder="חפשו דייר" id="search-input" oninput="Search(this.value)">
+                </div>
+                <br/>
+                <p id="message-not-founded"></p>
+            </div>
+
+            <!--כרטיסיות-->
+            <div class="cards-container" id="cards-container"></div>
+
+            <div class="move-elements-left" id="adopt-section">
+            <h2>אמצו חבר!</h2>
+            <p>ממלאים כמה פרטים, בוחרים את הדייר/ת שנגע לכם ללב, <br>
+                ואנחנו ניצור איתכם קשר להמשך תהליך האימוץ!</p>
+            </div>
+            
+            <section id="adoption-form-container">
+                <form id="adoption-form" onsubmit="return validateForm(event)">
+                    <h2>פרטים אישיים</h2><br>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="full-name">שם מלא*</label>
+                            <input type="text" id="full-name" name="full-name" onblur="validateFullName()">
+                            <p id="full-name-error" style="color:red"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">דוא"ל*</label>
+                            <input type="text" id="email" name="email" onblur="validateEmail()">
+                            <p id="email-error" style="color:red"></p>
+                        </div>
+                    </div>
+
+                    <fieldset>
+                        <legend>האם זו הפעם הראשונה שאת/ה מאמץ/ת חיה?</legend>
+                        <div class="radio-group">
+                            <label><input type="radio" name="first-time" value="yes" onclick="validateFirstTime()"> כן, פעם ראשונה</label>
+                            <label><input type="radio" name="first-time" value="no-farm" onclick="validateFirstTime()"> לא, אימצתי בעבר חיית חווה</label>
+                            <label><input type="radio" name="first-time" value="no-other" onclick="validateFirstTime()"> לא, אימצתי בעבר כלב/חתול/חיה אחרת</label>
+                        </div>
+                        <br/>
+                        <p id="first-time-error" style="color:red"></p>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>בחירת חבר</legend>
+                        <div class="radio-group">
+                            <label><input type="radio" name="animal-choice" value="shlomit" onclick="validateAnimalChoice()"> שלומית - חזירה מצילת לבבות</label>
+                            <label><input type="radio" name="animal-choice" value="roee" onclick="validateAnimalChoice()"> רועי(קי) - גדי סקרן ואמיץ</label>
+                            <label><input type="radio" name="animal-choice" value="shirli" onclick="validateAnimalChoice()"> שירלי - תרנגול הודו שהתחיל חיים חדשים</label>
+                            <label><input type="radio" name="animal-choice" value="bili" onclick="validateAnimalChoice()"> בילי - גדי לבן שובב</label>
+                            <label><input type="radio" name="animal-choice" value="tamar" onclick="validateAnimalChoice()"> תמר - פרה רגישה וחמה</label>
+                            <label><input type="radio" name="animal-choice" value="gilad" onclick="validateAnimalChoice()"> גלעד(י) - גדי חברותי וחביב</label>
+                            <label><input type="radio" name="animal-choice" value="miri-tomer" onclick="validateAnimalChoice()"> מירי ותומר - זוג חמורים מאוהב שעושה הכל ביחד</label>
+                        </div>
+                        <br/>
+                        <p id="animal-choice-error" style="color:red"></p>
+                    </fieldset>
+
+                    <button type="submit" class="form-submit-btn">שלחו בקשה לאימוץ</button>
+                    <br/>
+                    <p id="message-success" style="color:green"></p>
+                </form>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>
