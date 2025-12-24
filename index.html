@@ -22,14 +22,14 @@
     <div id="container">
 
         <nav>
-            <button id="nav-button" class="btn-mobile" onclick="toggleNav()">
+            <button id="nav-button" class="btn-mobile" onclick="ToggleNav()">
                 <img id="svg-size" src="images/nav-icon.svg" alt="ניווט">
             </button>
 
             <img src="images/logo.png" class="logo-mobile" alt="לוגו">
 
             <ul id="main-nav" class="flex-container-nav hide-mobile">
-                <button id="close-nav-button" class="btn-mobile" onclick="toggleNav()">
+                <button id="close-nav-button" class="btn-mobile" onclick="ToggleNav()">
                     <img src="images/nav-close.png" alt="סגירה">
                 </button>
 
@@ -59,7 +59,7 @@
                     </div>
                 <p>בחוות החופש כל חיה היא סיפור. <br>
                    אנחנו מצילים, מטפלים, ומשיבים להן חיים מלאים באהבה.</p>
-                    <input class="btn-style" type="button" value="הכירו את הדיירים שלנו">
+                    <a href="#farm-residents" class="btn-style">הכירו את הדיירים שלנו</a>
                 </div>
                 <img src="images/main_pic.png" id="main-pic">
             </div>
@@ -84,18 +84,18 @@
             </div>
             
             <section id="adoption-form-container">
-                <form id="adoption-form" onsubmit="return validateForm(event)">
+                <form id="adoption-form" onsubmit="return ValidateForm(event)">
                     <h2>פרטים אישיים</h2><br>
 
                     <div class="form-row">
                         <div class="form-group">
                             <label for="full-name">שם מלא*</label>
-                            <input type="text" id="full-name" name="full-name" onblur="validateFullName()">
+                            <input type="text" id="full-name" name="full-name" oninput="ValidateFullName()">
                             <p id="full-name-error" style="color:red"></p>
                         </div>
                         <div class="form-group">
                             <label for="email">דוא"ל*</label>
-                            <input type="text" id="email" name="email" onblur="validateEmail()">
+                            <input type="text" id="email" name="email" oninput="ValidateEmail()">
                             <p id="email-error" style="color:red"></p>
                         </div>
                     </div>
@@ -103,9 +103,9 @@
                     <fieldset>
                         <legend>האם זו הפעם הראשונה שאת/ה מאמץ/ת חיה?</legend>
                         <div class="radio-group">
-                            <label><input type="radio" name="first-time" value="yes" onclick="validateFirstTime()"> כן, פעם ראשונה</label>
-                            <label><input type="radio" name="first-time" value="no-farm" onclick="validateFirstTime()"> לא, אימצתי בעבר חיית חווה</label>
-                            <label><input type="radio" name="first-time" value="no-other" onclick="validateFirstTime()"> לא, אימצתי בעבר כלב/חתול/חיה אחרת</label>
+                            <label><input type="radio" name="first-time" value="yes" onclick="ValidateFirstTime()"> כן, פעם ראשונה</label>
+                            <label><input type="radio" name="first-time" value="no-farm" onclick="ValidateFirstTime()"> לא, אימצתי בעבר חיית חווה</label>
+                            <label><input type="radio" name="first-time" value="no-other" onclick="ValidateFirstTime()"> לא, אימצתי בעבר כלב/חתול/חיה אחרת</label>
                         </div>
                         <br/>
                         <p id="first-time-error" style="color:red"></p>
@@ -114,13 +114,13 @@
                     <fieldset>
                         <legend>בחירת חבר</legend>
                         <div class="radio-group">
-                            <label><input type="radio" name="animal-choice" value="shlomit" onclick="validateAnimalChoice()"> שלומית - חזירה מצילת לבבות</label>
-                            <label><input type="radio" name="animal-choice" value="roee" onclick="validateAnimalChoice()"> רועי(קי) - גדי סקרן ואמיץ</label>
-                            <label><input type="radio" name="animal-choice" value="shirli" onclick="validateAnimalChoice()"> שירלי - תרנגול הודו שהתחיל חיים חדשים</label>
-                            <label><input type="radio" name="animal-choice" value="bili" onclick="validateAnimalChoice()"> בילי - גדי לבן שובב</label>
-                            <label><input type="radio" name="animal-choice" value="tamar" onclick="validateAnimalChoice()"> תמר - פרה רגישה וחמה</label>
-                            <label><input type="radio" name="animal-choice" value="gilad" onclick="validateAnimalChoice()"> גלעד(י) - גדי חברותי וחביב</label>
-                            <label><input type="radio" name="animal-choice" value="miri-tomer" onclick="validateAnimalChoice()"> מירי ותומר - זוג חמורים מאוהב שעושה הכל ביחד</label>
+                            <label><input type="radio" name="animal-choice" value="shlomit" onclick="ValidateAnimalChoice()"> שלומית - חזירה מצילת לבבות</label>
+                            <label><input type="radio" name="animal-choice" value="roee" onclick="ValidateAnimalChoice()"> רועי(קי) - גדי סקרן ואמיץ</label>
+                            <label><input type="radio" name="animal-choice" value="shirli" onclick="ValidateAnimalChoice()"> שירלי - תרנגול הודו שהתחיל חיים חדשים</label>
+                            <label><input type="radio" name="animal-choice" value="bili" onclick="ValidateAnimalChoice()"> בילי - גדי לבן שובב</label>
+                            <label><input type="radio" name="animal-choice" value="tamar" onclick="ValidateAnimalChoice()"> תמר - פרה רגישה וחמה</label>
+                            <label><input type="radio" name="animal-choice" value="gilad" onclick="ValidateAnimalChoice()"> גלעד(י) - גדי חברותי וחביב</label>
+                            <label><input type="radio" name="animal-choice" value="miri-tomer" onclick="ValidateAnimalChoice()"> מירי ותומר - זוג חמורים מאוהב שעושה הכל ביחד</label>
                         </div>
                         <br/>
                         <p id="animal-choice-error" style="color:red"></p>

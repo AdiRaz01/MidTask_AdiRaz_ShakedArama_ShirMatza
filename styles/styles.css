@@ -129,7 +129,7 @@ h2{
 #hero-page p {
     font-size: 32px;
     line-height: 1.5;
-    margin-bottom: 25px;
+    margin-bottom: 50px;
 }
 
 /* כפתור חיפוש */
@@ -555,10 +555,9 @@ legend {
 
 /*tablet*/
 
-/* טאבלטים: 3 כרטיסיות בשורה */
+/* 3 כרטיסיות בשורה */
 @media (max-width: 1280px) {
     .cards-container {
-        /* מאפשר לכרטיסיות להידחס קצת יותר כדי ש-4 יכנסו לפני שזה יורד ל-3 */
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
         justify-content: center;
     }

@@ -3,7 +3,7 @@
 let isScormConnected = false;
 
 // פונקציה לאתחול החיבור - קריאה בטעינת הדף
-function initSCORM() {
+function InitSCORM() {
   if (window.pipwerks && pipwerks.SCORM) {
     isScormConnected = pipwerks.SCORM.init();
     if (isScormConnected) {
@@ -14,13 +14,13 @@ function initSCORM() {
 
 // קריאה לפונקציית האתחול בטעינה
 document.addEventListener("DOMContentLoaded", () => {
-  initSCORM();
+  InitSCORM();
   DisplaySelected(allAnimals);
 });
 
 //--------------------------------------------------------- CODE
 
-
+//מערך כרטיסיות של החיות
 const allAnimals = [
   {
     image: {
@@ -30,9 +30,9 @@ const allAnimals = [
     },
     name: "תמר",
     single: true,
-    description:
-      "הייתי יתומה, מיובשת ומעורבת.\nכשהגעתח לחוות החופש, קרה לי נס!\nרותי הפרה אימצה אותי\nוהיא אהבה אותי ללא תנאים.",
+    description: "הייתי יתומה, מיובשת ומעורבת. כשהגעתח לחוות החופש, קרה לי נס! רותי הפרה אימצה אותי והיא אהבה אותי ללא תנאים.",
     buttonText: "בואו נכיר יותר!",
+    link:"https://freedom-farm.wisite.co.il/product/%d7%a8%d7%95%d7%aa%d7%99_%d7%95%d7%aa%d7%9e%d7%a8/"
   },
   {
     image: {
@@ -42,9 +42,9 @@ const allAnimals = [
     },
     single: true,
     name: "גלעד(י)",
-    description:
-      "נמצאתי נכה ונטוש בצד הכביש.\nעוברת אורח ראתה אותי והסיעה אותי\nלביתי החדש וכך הגעתי לחוות החופש,\nאחרי שיקום הצלחתי ללכת!",
+    description: "נמצאתי נכה ונטוש בצד הכביש. עוברת אורח ראתה אותי והסיעה אותי לביתי החדש וכך הגעתי לחוות החופש, אחרי שיקום הצלחתי ללכת!",
     buttonText: "בואו נכיר יותר!",
+    link:"https://freedom-farm.wisite.co.il/product/%d7%92%d7%9c%d7%a2%d7%93/"
   },
   {
     image: {
@@ -54,9 +54,9 @@ const allAnimals = [
     },
     single: true,
     name: "רועי(קי)",
-    description:
-      "כשהגעתי לחווה הייתי גדי קטן שלא\nהצליח לעמוד או ללכת. אחרי שיקום\nהצלחתי לעמוד, לרוץ ולקפוץ. היום אני\nמלא אנרגיה ואוהב לשחק עם ילדים!",
+    description: "כשהגעתי לחווה הייתי גדי קטן שלא הצליח לעמוד או ללכת. אחרי שיקום הצלחתי לעמוד, לרוץ ולקפוץ. היום אני מלא אנרגיה ואוהב לשחק עם ילדים!",
     buttonText: "בואו נכיר יותר!",
+    link:"https://freedom-farm.wisite.co.il/product/%d7%a8%d7%95%d7%a2%d7%99/"
   },
   {
     image: {
@@ -66,9 +66,9 @@ const allAnimals = [
     },
     single: true,
     name: "שלומית",
-    description:
-      "כשהגעתי לחווה הייתי קטנה, חולה\nוחלשה. אבל עם הרבה כוח וצוות מסור\nהתאוששתי מהר והיום אני חזרזירה עליזה\nעל ארבע רגליים, עם אוזניים מתנפנפות.",
+    description: "כשהגעתי לחווה הייתי קטנה, חולה וחלשה. אבל עם הרבה כוח וצוות מסור התאוששתי מהר והיום אני חזירה עליזה על ארבע רגליים, עם אוזניים מתנפנפות.",
     buttonText: "בואו נכיר יותר!",
+    link:"https://freedom-farm.wisite.co.il/product/%d7%a9%d7%9c%d7%95%d7%9e%d7%99%d7%aa/"
   },
   {
     image: {
@@ -78,9 +78,9 @@ const allAnimals = [
     },
     single: false,
     name: "מירי ותומר",
-    description:
-      "שנינו בעבר סחבנו משאות כבדים, אני\n(מירי) הגעתי לחווה קודם ואז הגיע תומר.\nוברגע - התאהבנו הפכנו לזוג לכל דברים\nועניין, ומאז אנחנו עושים הכל ביחד♥",
+    description: "שנינו בעבר סחבנו משאות כבדים, אני (מירי) הגעתי לחווה קודם ואז הגיע תומר. וברגע - התאהבנו הפכנו לזוג לכל הדברים והעניין, ומאז אנחנו עושים הכל ביחד♥",
     buttonText: "בואו נכיר יותר!",
+    link:"https://freedom-farm.wisite.co.il/product/%d7%9e%d7%99%d7%a8%d7%99-%d7%95%d7%aa%d7%95%d7%9e%d7%a8/"
   },
   {
     image: {
@@ -90,9 +90,9 @@ const allAnimals = [
     },
     single: true,
     name: "שירלי",
-    description:
-      "נולדתי עיוור בלול של תרנגולי הודו, היה\nצפוף ורועש ופחדתי מאוד. למזלי,\nחוות החופש אימצה אותי ואני הכוכב\nהראשי בסיורים, בואו לסיור בחווה ונכיר!",
+    description: "נולדתי עיוור בלול של תרנגולי הודו, היה צפוף ורועש ופחדתי מאוד. למזלי, חוות החופש אימצה אותי ואני הכוכב הראשי בסיורים, בואו לסיור בחווה ונכיר!",
     buttonText: "בואו נכיר יותר!",
+    link:"https://freedom-farm.wisite.co.il/product/%d7%a9%d7%99%d7%a8%d7%9c%d7%99/"
   },
   {
     image: {
@@ -102,14 +102,15 @@ const allAnimals = [
     },
     single: true,
     name: "בילי",
-    description:
-      "אני גדי נכה שנולד בתעשיית החלב.\nכשנכנסתי לחוות החופש, הייתה לי פרווה\nלבנה מוכתמת וכוויות. אבל היום אני מלא\nתזזיתי וחדור מטרה להנות מהחיים!",
+    description: "אני גדי נכה שנולד בתעשיית החלב. כשנכנסתי לחוות החופש, הייתה לי פרווה לבנה מוכתמת וכוויות. אבל היום אני מלא תזזיתי וחדור מטרה להנות מהחיים!",
+
     buttonText: "בואו נכיר יותר!",
+    link:"https://freedom-farm.wisite.co.il/product/%d7%91%d7%99%d7%9c%d7%99-2/"
   },
 ];
 
-
-function toggleNav() {
+//תפריט ניווט
+function ToggleNav() {
   document.getElementById("main-nav").classList.toggle("hide-mobile");
 }
 
@@ -118,13 +119,15 @@ function Search(searchValue) {
   const filteredAnimals = [];
   const messageNotFounded = document.getElementById('message-not-founded');
 
+    const query = searchValue.trim(); // להסרת רווחים 
+
   for (const animal of allAnimals) {
-    const namePrefix = animal.single ? "היי אני" : "היי אנחנו";
-    const name = namePrefix + animal.name + "!";
+    const namePrefix = animal.single ? "היי אני" : "היי אנחנו"; //בדיקה האם מופיע חיה יחידה או זוג
+    const name = (namePrefix + " " + animal.name + "!").trim(); 
+    const matchByName = name.includes(query); //חיפוש לפי מה שמוכל
+    const matchByDescription = animal.description.includes(query);
 
-    const matchByName = name.includes(searchValue);
-    const matchByDescription = animal.description.includes(searchValue);
-
+    //במידה והתוצאות חיפוש תואמות, הצגת הכרטיסיה המתאימה
     if (matchByName || matchByDescription) {
       filteredAnimals.push(animal);
     }
@@ -147,12 +150,14 @@ function DisplaySelected(animals) {
   // Clear existing cards
   container.innerHTML = "";
 
-  for (const animal of animals) { //הוספת כרטיסיות בצורה דינמית
+  //הוספת כרטיסיות בצורה דינמית
+  for (const animal of animals) { 
     const card = document.createElement("div");
     card.setAttribute("class", "card");
 
     const namePrefix = animal.single ? "היי אני" : "היי אנחנו";
     const animalName = namePrefix + " " + animal.name + "!";
+    const animalLink = animal.link;
 
     //מייצרים את התוכן של הכרטיסייה מחדש
     card.innerHTML = `
@@ -175,6 +180,7 @@ function DisplaySelected(animals) {
       type="button" 
       value="${animal.buttonText}" 
       class="card-button"
+      onclick="window.open('${animal.link}', '_blank')"
     />
     `;
 
@@ -184,60 +190,75 @@ function DisplaySelected(animals) {
 }
 
 //ניקוי הודעת הצלחה בעת שינוי שדות בטופס
-function clearSuccessMessage() {
+function ClearSuccessMessage() {
   const messageSuccess = document.getElementById('message-success');
 
   messageSuccess.textContent = '';
 }
 
 //בדיקת תקינות של שדה שם מלא (כולל שם משפחה)
-function validateFullName() {
-  clearSuccessMessage();
+function ValidateFullName() {
+  ClearSuccessMessage();
 
   const input = document.getElementById('full-name');
   const error = document.getElementById('full-name-error');
 
-  const value = input.value;
+  const value = input.value.trim();
   
   const emptyInput = value === '';
 
-  const hasSpace = value.includes(' ');
+  const hasSpace = value.includes(' ') ;
 
   const names = value.split(' ');
-  const isLastNameEmpty = names[1] == '';
-
-  const fullnameValid = !emptyInput && hasSpace && !isLastNameEmpty;
   
+  // בדיקה של אורך שם פרטי ושם משפחה
+  const firstNameValid = names[0] && names[0].length >= 2;
+  const lastNameValid = names[1] && names[1].length >= 2;
+  const fullnameValid = !emptyInput && hasSpace && firstNameValid && lastNameValid;
+
   if (!fullnameValid) {
-    error.textContent = 'יש להזין שם מלא';
+    error.textContent = 'יש להזין שם פרטי ושם משפחה, לפחות שני תווים כל אחד'; //הודעת שגיאה במידה והשדה שם מלא לא תקין
     return false;
   }
   error.textContent = '';
   return true;
 }
 
-//בדיקת תקינות של שדה אימייל
-function validateEmail() {
-  clearSuccessMessage();
+///בדיקת תקינות של שדה אימייל
+function ValidateEmail() {
+  ClearSuccessMessage();
 
   const input = document.getElementById('email');
   const error = document.getElementById('email-error');
 
-  if (input.value === '') {
+  const value = input.value.trim();
+  if (value === '') {
     error.textContent = 'יש להזין מייל';
     return false;
   }
-  if (!input.value.includes('@') || !input.value.includes('.')) {
-    error.textContent = 'המייל שהוזן אינו בפורמט תקין';
+
+  const atIndex = value.indexOf('@');
+  const lastDotIndex = value.lastIndexOf('.');
+
+  // בדיקות בסיסיות
+  if (
+    atIndex <= 0 || // אין תווים לפני @
+    value.indexOf('@', atIndex+1) !== -1 || // יותר מ-@ אחד
+    lastDotIndex <= atIndex + 1 || // אין תו בין @ לנקודה
+    lastDotIndex === value.length - 1 || // אין סיומת אחרי הנקודה
+      value.includes(' ') // בדיקה שהמייל לא מכיל רווחים
+  ) {
+    error.textContent = 'יש להזין מייל תקין (לדוגמה: name@example.com)'; //הודעת שגיאה, אם הוזן ערך אבל לא בפורמט התקין
     return false;
   }
+
   error.textContent = '';
   return true;
 }
 
 //בדיקה האם נבחרה תשובה לשאלה האם זו הפעם הראשונה שאתה מאמץ
-function validateFirstTime() {
-  clearSuccessMessage();
+function ValidateFirstTime() {
+  ClearSuccessMessage();
 
   const error = document.getElementById('first-time-error');
   const selected = document.querySelector('input[name="first-time"]:checked');
@@ -251,8 +272,8 @@ function validateFirstTime() {
 }
 
 //בדיקה האם נבחרה שם חיה לאימוץ
-function validateAnimalChoice() {
-  clearSuccessMessage();
+function ValidateAnimalChoice() {
+  ClearSuccessMessage();
   
   const error = document.getElementById('animal-choice-error');
   const selected = document.querySelector('input[name="animal-choice"]:checked');
@@ -266,7 +287,7 @@ function validateAnimalChoice() {
 }
 
 //וידוא טופס מלא וטיפול במקרה של הצלחה
-function validateForm(event) {
+function ValidateForm(event) {
   event.preventDefault();
   
   const messageSuccess = document.getElementById('message-success');
@@ -274,14 +295,15 @@ function validateForm(event) {
   const emailInput = document.getElementById('email');
 
 
-  const fullnameValid = validateFullName();
-  const emailValid = validateEmail();
-  const firstTimeValid = validateFirstTime();
-  const animalChoiceValid = validateAnimalChoice();
+  const fullnameValid = ValidateFullName();
+  const emailValid = ValidateEmail();
+  const firstTimeValid = ValidateFirstTime();
+  const animalChoiceValid = ValidateAnimalChoice();
 
-
+  //בדיקת תקינות בכל השדות
   const valid = fullnameValid && emailValid && firstTimeValid && animalChoiceValid;
 
+  //במידה והערך של valid שווה בהכל true
   if (valid) {
     messageSuccess.textContent = 'הפרטים התקבלו - תודה על הרצון לאמץ ולהעניק חופש '; // בהצלחה של הטופס
 
@@ -290,18 +312,18 @@ function validateForm(event) {
       const scorm = pipwerks.SCORM;
 
       // שליחת שם מלא
-      setScormInteraction(0, "Full_Name", fullNameInput.value);
+      SetScormInteraction(0, "Full_Name", fullNameInput.value);
 
       // שליחת מייל
-      setScormInteraction(1, "Email", emailInput.value);
+      SetScormInteraction(1, "Email", emailInput.value);
 
       // שליחת תשובה: האם פעם ראשונה?
       const firstTimeVal = document.querySelector('input[name="first-time"]:checked').value;
-      setScormInteraction(2, "First_Time_Adopt", firstTimeVal);
+      SetScormInteraction(2, "First_Time_Adopt", firstTimeVal);
 
       // שליחת תשובה: בחירת חיה
       const animalChoiceVal = document.querySelector('input[name="animal-choice"]:checked').value;
-      setScormInteraction(3, "Animal_Choice", animalChoiceVal);
+      SetScormInteraction(3, "Animal_Choice", animalChoiceVal);
 
       // הגדרת הסטטוס כ"הושלם"
       scorm.set("cmi.core.lesson_status", "completed");
@@ -334,7 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
 //--------------------------------------------------------- SCORM
 
 // פונקציית עזר שבונה את האינטראקציה עבור ה-LMS
-function setScormInteraction(index, id, response) {
+function SetScormInteraction(index, id, response) {
   const base = `cmi.interactions.${index}`;
   pipwerks.SCORM.set(`${base}.id`, id);
   pipwerks.SCORM.set(`${base}.student_response`, response);
